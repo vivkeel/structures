@@ -549,22 +549,20 @@ def parse_foreach_statement(tokens):
     tokens = require(tokens, "(", "Expected '(' after 'for'")
 
     # iterator
-    loopvariable = tokens[0]
-    tokens = require(tokens, "identifier", "Expected identifier")
+    loopvariable, tokens = parse_factor(tokens)
 
     # 'in' keyword
     tokens = require(tokens, "in", "Expected "in" after iteration variable")
 
     # list identifier
-    looplist = tokens[0]
-    tokens = require(tokens, "identifier", "Expected list identifier after 'in'")
+    looplist, tokens = parse_factor(tokens)
 
     # closing paranthesis
     tokens = require(tokens, ")", "Expected ')'")
 
     # parsing foreach loop block
     body, tokens = parse_block(tokens)
-    return {"tag": "foreach", "iterator": loopvariable["value"], "list": looplist["value"], "body": body}, tokens
+    return {"tag": "foreach", "iterator": loopvariable, "list": looplist, "body": body}, tokens
 
 
 def parse_function_tail(tokens):

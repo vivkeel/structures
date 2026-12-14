@@ -981,6 +981,29 @@ def evaluate(ast, environment):
             return value, status
         return None, None
 
+    if ast["tag"] == "foreach":
+
+        i = 0;
+        listLength, status = evaluate({"tag": "length", "expression": ast["list"]}, environment);
+        while (i < listLength):
+            iterator, status = evaluate({"tag": "assign", 
+                                         "target": ast["iterator"], 
+                                         "expression": {"tag": "complex",
+                                                   "base": ast["list"],
+                                                   "index": {"tag": "number", "value": i}}}, 
+                                        environment)
+            
+            value, status = evaluate(ast["body"], environment)
+            if status == "break":
+                return None, None
+            if status is not None and status != "continue":
+                # exit, a failed assertion, or anything else this loop does
+                # not own: pass it outward without finishing the loop.
+                return value, status
+            # Normal completion and "continue" both return to the condition.
+            i = i + 1
+        return (None, None);
+
     raise ValueError(f"Unknown AST node: {ast}")
 
 
