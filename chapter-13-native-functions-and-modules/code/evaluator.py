@@ -983,17 +983,22 @@ def evaluate(ast, environment):
 
     if ast["tag"] == "foreach":
 
+        loopList, status = evaluate(ast["list"], environment);
+
+        if (status != None):
+            return loopList, status
+
         i = 0;
-        listLength, status = evaluate({"tag": "length", "expression": ast["list"]}, environment);
-        while (i < listLength):
-            iterator, status = evaluate({"tag": "assign", 
-                                         "target": ast["iterator"], 
-                                         "expression": {"tag": "complex",
-                                                   "base": ast["list"],
-                                                   "index": {"tag": "number", "value": i}}}, 
-                                        environment)
-            
+        while (i < len(loopList)):
+            iterator = loopList[i];
+            environment[ast["iterator"]["value"]] = iterator
             value, status = evaluate(ast["body"], environment)
+
+            if (type(loopList) == list and i < len(loopList)):
+                newValue, _ = evaluate(ast["iterator"], environment)
+                if (newValue is not iterator):
+                    loopList[i] = newValue
+            
             if status == "break":
                 return None, None
             if status is not None and status != "continue":
