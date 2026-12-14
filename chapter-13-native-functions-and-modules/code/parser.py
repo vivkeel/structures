@@ -459,6 +459,9 @@ def parse_statement(tokens):
         return {"tag": "break"}, tokens[1:]
     if tokens[0]["tag"] == "continue":
         return {"tag": "continue"}, tokens[1:]
+    # ===== FINAL PROJECT =====
+    if tokens[0]["tag"] == "for":
+        return parse_foreach_statement(tokens)
     # ===== CHAPTER 11 =====
     # "function" alone is ambiguous: an identifier right after it means the
     # named-definition sugar, statement-only syntax with no expression-level
@@ -533,6 +536,35 @@ def parse_while_statement(tokens):
     tokens = require(tokens, ")", "Expected ')' after while condition")
     body, tokens = parse_block(tokens)
     return {"tag": "while", "condition": condition, "body": body}, tokens
+
+
+def parse_foreach_statement(tokens):
+    # ===== FINAL PROJECT =====
+    # foreach_statement ::= "for" "(" identifier "in" list ")" block
+    
+    # for loop start
+    tokens = require(tokens, "for", "Expected 'for'")
+
+    # open parathensis for iterator and list
+    tokens = require(tokens, "(", "Expected '(' after 'for'")
+
+    # iterator
+    loopvariable = tokens[0]
+    tokens = require(tokens, "identifier", "Expected identifier")
+
+    # 'in' keyword
+    tokens = require(tokens, "in", "Expected "in" after iteration variable")
+
+    # list identifier
+    looplist = tokens[0]
+    tokens = require(tokens, "identifier", "Expected list identifier after 'in'")
+
+    # closing paranthesis
+    tokens = require(tokens, ")", "Expected ')'")
+
+    # parsing foreach loop block
+    body, tokens = parse_block(tokens)
+    return {"tag": "foreach", "iterator": loopvariable["value"], "list": looplist["value"], "body": body}, tokens
 
 
 def parse_function_tail(tokens):

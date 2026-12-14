@@ -12,7 +12,7 @@ class VertexSuiteTests(unittest.TestCase):
         code = Path(__file__).resolve().parent
         with tempfile.TemporaryDirectory() as directory:
             suite = Path(directory) / "test-suite.v"
-            shutil.copyfile(code.parents[1] / "chapter-16-test-suite" / "code" / suite.name, suite)
+            shutil.copyfile(code.parents[1] / "chapter-13-test-suite" / "code" / suite.name, suite)
             result = subprocess.run(
                 [sys.executable, str(code / "runner.py"), str(suite)],
                 cwd=directory, capture_output=True, text=True, timeout=30,
