@@ -555,7 +555,7 @@ def parse_foreach_statement(tokens):
     tokens = require(tokens, "in", "Expected "in" after iteration variable")
 
     # list identifier
-    looplist, tokens = parse_factor(tokens)
+    looplist, tokens = parse_complex_expression(tokens)
 
     # closing paranthesis
     tokens = require(tokens, ")", "Expected ')'")

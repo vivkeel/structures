@@ -76,5 +76,33 @@ for (c in hi) {
         c = "o";
     };
 
+    if (c == "r") {
+        c = "bee";
+    };
+};
+
+for (c in hi) {
     print(c);
+};
+
+print("checking literals");
+
+for (x in [1, 2, 3, 4, 5]) {
+    print(x);
+};
+
+for (x in [1, 2, 3, 4, 5]) {
+    x = 2 * x;
+    print(x);
+};
+
+for (char in "apples are very scrumptious") {
+    print(char);
+};
+
+for (char in "apples are very scrumptious") {
+    if (char == "p") {
+        char = "qq";
+    };
+    print(char);
 };

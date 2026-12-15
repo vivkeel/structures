@@ -994,11 +994,11 @@ def evaluate(ast, environment):
 
         # type error, loop list must either be a list or string
         if (type(loopList) not in (list, str)):
-            raise TypeError();
+            raise TypeError("the for loop requires a list or string");
 
         # the loop variable must be an identifer
         if ast["iterator"]["tag"] != "identifier":
-            raise ValueError();
+            raise ValueError("the iterator must be an identifier");
 
         # loop index
         i = 0;
@@ -1014,12 +1014,19 @@ def evaluate(ast, environment):
             value, status = evaluate(ast["body"], environment)
 
             # list writing (writes into list if the new value is not the iterator)
-            if (type(loopList) == list):
-                newValue, _ = evaluate(ast["iterator"], environment)
+        
+            newValue, _ = evaluate(ast["iterator"], environment)
 
-                # new to python. had to learn that "is not" is not "!="
-                if (newValue is not iterator): 
+            # new to python. had to learn that "is not" is not "!="
+            # also had to learn that python strings are not mutable
+            if (newValue is not iterator): 
+                if (type(loopList) == list):
                     loopList[i] = newValue
+                elif (type(loopList) == str):
+                    if (type(newValue) != str):
+                        raise TypeError("cannot assign a non-char or non-string value to the string")
+                    loopList = loopList[:i] + newValue + loopList[i + 1:]
+                    evaluate({"tag": "assign", "target": ast["list"], "expression": {"tag": "string", "value": loopList}}, environment)
 
             # iteration status handling
             if status == "break":
