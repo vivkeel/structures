@@ -986,7 +986,7 @@ def evaluate(ast, environment):
     if ast["tag"] == "foreach":
 
         # evaluating list identifier
-        loopList, status = evaluate(ast["list"], environment);
+        loopList, status = evaluate(ast["list"], environment)
 
         # return with exit status if there is one
         if (status != None):
@@ -994,14 +994,18 @@ def evaluate(ast, environment):
 
         # type error, loop list must either be a list or string
         if (type(loopList) not in (list, str)):
-            raise TypeError("the for loop requires a list or string");
+            raise TypeError("the for loop requires a list or string")
 
         # the loop variable must be an identifer
         if ast["iterator"]["tag"] != "identifier":
-            raise ValueError("the iterator must be an identifier");
+            raise ValueError("the iterator must be an identifier")
 
         # loop index
         i = 0;
+
+        # checking if the loop list is a variable that can be written to
+        # only for strings, since python strings are not mutable
+        canWriteToList = ast["list"]["tag"] in ("identifier", "complex")
 
         # the loop itself!!! yippeeee!! 
         while (i < len(loopList)):
@@ -1022,7 +1026,7 @@ def evaluate(ast, environment):
             if (newValue is not iterator): 
                 if (type(loopList) == list):
                     loopList[i] = newValue
-                elif (type(loopList) == str):
+                elif (type(loopList) == str and canWriteToList):
                     if (type(newValue) != str):
                         raise TypeError("cannot assign a non-char or non-string value to the string")
                     loopList = loopList[:i] + newValue + loopList[i + 1:]
