@@ -106,3 +106,69 @@ for (char in "apples are very scrumptious") {
     };
     print(char);
 };
+
+for (char in "apples are very scrumptious") {
+    if (char == "a") {
+        char = "aa";
+    };
+    if (char == "o") {
+        char = "ooo";
+    };
+    print(char);
+};
+
+apples = "apples are very scrumptious";
+
+print("performing continue and break");
+
+for (char in apples) {
+    if (char == "a") {
+        continue;
+    };
+    if (char == "o") {
+        char = "ooo";
+    };
+    if (char == "u") {
+        break;
+    };
+    print(char);
+};
+
+for (char in apples) {
+    print(char);
+};
+
+print("performing return");
+
+function searchForS (s) {
+    for (char in s) {
+        if (char == "s") {
+            return char;
+        };
+    };
+
+    return 0;
+};
+
+pear = "pear";
+
+print(searchForS(apples));
+print(searchForS(pear));
+print(searchForS("apples"));
+print(searchForS("apple"));
+
+print("performing exit");
+
+for (char in apples) {
+    if (char == "p") {
+        print("you shouldnt be here");
+    };
+    if (char == "a") {
+        exit(1);
+    };
+    print(char);
+};
+
+while (true) {
+    print("you shouldnt be here");
+};

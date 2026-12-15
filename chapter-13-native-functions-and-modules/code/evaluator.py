@@ -1030,6 +1030,8 @@ def evaluate(ast, environment):
                     if (type(newValue) != str):
                         raise TypeError("cannot assign a non-char or non-string value to the string")
                     loopList = loopList[:i] + newValue + loopList[i + 1:]
+                    # skipping over new characters to prevent infinite loops
+                    i += len(newValue) - 1; 
                     evaluate({"tag": "assign", "target": ast["list"], "expression": {"tag": "string", "value": loopList}}, environment)
 
             # iteration status handling
