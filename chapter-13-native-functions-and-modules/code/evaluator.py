@@ -981,31 +981,57 @@ def evaluate(ast, environment):
             return value, status
         return None, None
 
+    # ===== FINAL PROJECT =====
+
     if ast["tag"] == "foreach":
 
+        # evaluating list identifier
         loopList, status = evaluate(ast["list"], environment);
 
+        # return with exit status if there is one
         if (status != None):
             return loopList, status
 
+        # type error, loop list must either be a list or string
+        if (type(loopList) not in (list, str)):
+            raise TypeError();
+
+        # the loop variable must be an identifer
+        if ast["iterator"]["tag"] != "identifier":
+            raise ValueError();
+
+        # loop index
         i = 0;
+
+        # the loop itself!!! yippeeee!! 
         while (i < len(loopList)):
+
+            # creating the loop variable
             iterator = loopList[i];
             environment[ast["iterator"]["value"]] = iterator
+
+            # performing an iteration of the body of the loop
             value, status = evaluate(ast["body"], environment)
 
-            if (type(loopList) == list and i < len(loopList)):
+            # list writing (writes into list if the new value is not the iterator)
+            if (type(loopList) == list):
                 newValue, _ = evaluate(ast["iterator"], environment)
-                if (newValue is not iterator):
+
+                # new to python. had to learn that "is not" is not "!="
+                if (newValue is not iterator): 
                     loopList[i] = newValue
-            
+
+            # iteration status handling
             if status == "break":
+                # leave loop
                 return None, None
             if status is not None and status != "continue":
                 # exit, a failed assertion, or anything else this loop does
                 # not own: pass it outward without finishing the loop.
                 return value, status
             # Normal completion and "continue" both return to the condition.
+
+            # increment index. python has neither prefix nor postfix increment
             i = i + 1
         return (None, None);
 
