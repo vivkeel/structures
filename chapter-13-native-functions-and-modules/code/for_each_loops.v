@@ -15,14 +15,14 @@ for (t in text) {
 print("Empty Collection");
 
 for (e in empty) {
-    print("WHY AM I HERE");
+    assert false, "cannot be here";
 };
 
-digits = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+digits = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 
 print("Writing Digits");
 
-// prints each digit upto 10
+// prints each digit upto 9
 for (d in digits) {
     print(d);
     for (c in digits) {
@@ -30,8 +30,9 @@ for (d in digits) {
     };
 };
 
-// should be all 11
+// should be all 10
 for (d in digits) {
+    assert d == 10, "digits should all be 10";
     print(d);
 };
 
@@ -44,12 +45,14 @@ function captureLoopVariable(integer) {
 a = captureLoopVariable(-1);
 
 for (x in digits) {
-    // captures 11 each time (x == 11 since every element in digits == 11)
+    // captures 10 each time (x == 10 since every element in digits == 10)
+    assert d == 10, "digits should all be 10";
     a = captureLoopVariable(x);
 };
 
 for (y in digits) {
     print(a(y));
+    assert a(y) == 20, "result of the function of digits should all be 20";
 };
 
 print("strings");
@@ -71,6 +74,8 @@ for (c in hi) {
     print(c);
 };
 
+assert hi == "hallo world!", "string should have been written into";
+
 for (c in hi) {
     if (c == "l") {
         c = "o";
@@ -80,6 +85,8 @@ for (c in hi) {
         c = "bee";
     };
 };
+
+assert hi == "haooo wobeeod!", "string should have been written into";
 
 for (c in hi) {
     print(c);
@@ -91,10 +98,22 @@ for (x in [1, 2, 3, 4, 5]) {
     print(x);
 };
 
+notDoubled = [-1, -1, -1, -1, -1];
+doubledList = [-1, -1, -1, -1, -1];
+i = 0;
+
 for (x in [1, 2, 3, 4, 5]) {
+    notDoubled[i] = x;
+
     x = 2 * x;
     print(x);
+
+    doubledList[i] = x;
+    i = i + 1;
 };
+
+assert notDoubled  == [1, 2, 3, 4, 5], "list should have been copied to";
+assert doubledList == [2, 4, 6, 8, 10], "list should have been copied to";
 
 for (char in "apples are very scrumptious") {
     print(char);
@@ -125,14 +144,25 @@ for (char in apples) {
     if (char == "a") {
         continue;
     };
+    if (char == "p") {
+        char = "ppp";
+    };
     if (char == "o") {
         char = "ooo";
     };
     if (char == "u") {
         break;
+        assert false, "cannot be here";
+    };
+    if (char == "t") {
+        assert false, "cannot be here";
     };
     print(char);
 };
+
+print(apples);
+assert apples == "apppppples are very scrumptious", "list not properly written to"; 
+// note that o and p in scrumptious are not tripled here
 
 for (char in apples) {
     print(char);
@@ -153,22 +183,24 @@ function searchForS (s) {
 pear = "pear";
 
 print(searchForS(apples));
+assert searchForS(apples) == "s", "s in variable";
 print(searchForS(pear));
+assert searchForS(pear) == 0, "no s in variable";
 print(searchForS("apples"));
+assert searchForS("apples") == "s", "s in literal";
 print(searchForS("apple"));
+assert searchForS("apple") == 0, "no s in literal";
 
 print("performing exit");
 
 for (char in apples) {
-    if (char == "p") {
-        print("you shouldnt be here");
+    if (char == "s") {
+        assert false, "cannot be here";
     };
-    if (char == "a") {
+    if (char == "e") {
         exit(1);
     };
     print(char);
 };
 
-while (true) {
-    print("you shouldnt be here");
-};
+assert false, "cannot be here";
